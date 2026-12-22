@@ -74,7 +74,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Updated the four design articles for the source being prepared for 4.1.0 while preserving
+- Updated the four design articles for Artisan.ORM 4.1.0 while preserving
   their publication history. Historical examples are distinguished from current APIs,
   and the original clustered-index claim is retained with an ordering/deadlock correction.
 - Updated Microsoft.Data.SqlClient to 7.1.1, test Configuration packages to 10.0.14,
@@ -199,6 +199,7 @@ First major version since 3.5.1. Multi-targets `netstandard2.1`, `net8.0`, `net1
 
 ---
 
+[4.1.0]: https://github.com/lobodava/artisan-orm/releases/tag/v4.1.0
 [4.0.0]: https://github.com/lobodava/artisan-orm/releases/tag/v4.0.0
 [3.5.1]: https://www.nuget.org/packages/Artisan.ORM/3.5.1
 [3.5.0]: https://www.nuget.org/packages/Artisan.ORM/3.5.0

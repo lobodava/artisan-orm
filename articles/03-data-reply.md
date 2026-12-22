@@ -12,7 +12,7 @@
 >
 > — *Vadim Loboda, originally Apr 2017, revised Jun 2021*
 
-> **Compatibility with the upcoming 4.1.0 release.** The original design discussion and publication history are preserved. The repository, service, JSON, and modern web-client examples below include explicitly identified current alternatives. These describe the source being prepared for 4.1.0, not a claim that the release is already published; see [4.1.0 changes](../CHANGELOG.md). DataReply is optional: use its SQL status/message protocol when business validation in a procedure needs structured details. Ordinary repository methods can return data directly, and an application can use its own result or HTTP error model.
+> **Compatibility with 4.1.0.** The article preserves the original design discussion and identifies updated repository, service, JSON and web-client examples for [Artisan.ORM 4.1.0](../CHANGELOG.md). DataReply is optional. Its SQL status and message protocol is useful when a procedure needs to report several validation errors. Ordinary repository methods can return data directly, and an application can use its own result or HTTP error model.
 
 A way to deliver more details about an error or exception from an SQL Server database through an ASP.NET web application to a web client.
 
@@ -706,7 +706,7 @@ Having tried this idea on several real projects, it can be said that it has prov
 - [`Artisan.Orm/DataReplyMessage.cs`](../Artisan.Orm/DataReplyMessage.cs)
 - [`Artisan.Orm/DataReplyState.cs`](../Artisan.Orm/DataReplyState.cs) — the `DataReplyStatus` enum
 
-`RepositoryBase.CheckForDataReplyException(SqlDataReader)` reads the leading status result set. A parsed non-OK status throws `DataReplyException`, with optional messages. `Ok`, SQL NULL, empty, and whitespace-only strings advance once to the next result set so the caller can read the actual data. The explicit-`Ok` fix is part of the source being prepared for 4.1.0; do not assume it is present in an earlier installed package.
+`RepositoryBase.CheckForDataReplyException(SqlDataReader)` reads the leading status result set. A parsed non-OK status throws `DataReplyException`, with optional messages. Starting with 4.1.0, the helper accepts an explicit `Ok` as well as SQL NULL, empty and whitespace-only strings. On success it advances once to the payload, so the caller can read the data immediately.
 
 The Artisan.Orm wiki has a focused API-reference page: [Artisan Way of DataReply](https://github.com/lobodava/artisan-orm/wiki/Artisan-Way-of-Data-Reply). This article is the long-form story behind that wiki page.
 

@@ -63,7 +63,7 @@ all three library/XML asset pairs, README/license/icon, the analyzer under `anal
 portable symbols, and correct source metadata. The package must not contain tests, settings,
 credentials, or Roslyn runtime dependencies. Keep logs and package hashes with the release evidence.
 
-## Publish NuGet and wiki separately
+## Publish the NuGet package
 
 Publishing requires an authorized NuGet API key. Supply it through the local environment or
 secret store; do not save it in this repository. Keep matching `.nupkg` and `.snupkg` files together.
@@ -78,6 +78,24 @@ The matching symbol package is pushed with the package. Verify the public packag
 and symbols after NuGet processing. See [dotnet nuget push](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-nuget-push)
 and [symbol packages](https://learn.microsoft.com/en-us/nuget/create-packages/symbol-packages-snupkg).
 
+## Publish the GitHub release
+
+1. Check the repository commit in the published NuGet package's `.nuspec`. Create an annotated
+   `v<version>` tag on that commit and push the tag to GitHub. If the tag exists, verify its target.
+2. Draft a [GitHub release](https://github.com/lobodava/artisan-orm/releases) for that tag.
+   Include the versioned NuGet link, highlights, migration notes and a link to the tagged changelog.
+3. Attach the verified `.nupkg` and `.snupkg` from the release build. Compare both uploaded
+   files with the recorded SHA-256 hashes before publishing.
+4. For the newest stable version, mark the release as **Latest**. Publish it and verify that
+   [the latest release](https://github.com/lobodava/artisan-orm/releases/latest) opens the expected
+   tag and offers both downloads.
+
+## Update the documentation and wiki
+
+Link the published GitHub release from the README and the matching changelog entry. Update
+installation examples and remove preparation notices from the articles, wiki and navigation.
+Keep earlier releases and their links intact.
+
 The wiki is a separate Git repository, `https://github.com/lobodava/artisan-orm.wiki.git`.
 Review and commit its intended pages, then push its default branch (`master`). Pushing the
 library repository does not update the wiki. See [GitHub wiki editing](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages).
@@ -87,6 +105,5 @@ filenames cannot be represented as ordinary Windows paths. Review the Git index 
 safe-name mirror under `_tools`; do not run old sprint import scripts over newer staged content.
 Publish the reviewed index, without discarding earlier staged changes or adding `_tools` artifacts.
 
-After publication, update pending-release wording and link the actual release. The Claude skill
-evaluation report is separate evidence about assistant behavior; it does not replace library,
-SQL, analyzer, or package tests.
+The Claude skill evaluation report covers assistant behavior. Verify library, SQL, analyzer
+and package behavior with the tests above.

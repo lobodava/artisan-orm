@@ -9,7 +9,7 @@
 >
 > **4.1.0 compatibility.** The Read-method table is a **v1.x snapshot**, and the User and graph examples use historical teaching schemas. They are not deployment scripts for the current sample database. The API calls remain useful, but use the linked current models, SQL types and procedures together when running against this repository. Modern notes below identify the differences; see [Read Methods Understanding](https://github.com/lobodava/artisan-orm/wiki/Read-Methods-Understanding) for the expanded API.
 >
-> Current C# examples use `Microsoft.Data.SqlClient`, `Artisan.Orm` and `System.Data`. The compatibility notes describe the changes being prepared for 4.1.0; they do not announce a published release.
+> Current C# examples use `Microsoft.Data.SqlClient`, `Artisan.Orm` and `System.Data`.
 >
 > — *Vadim Loboda, originally Nov 2016, revised Jun 2020*
 
@@ -446,7 +446,7 @@ The original article shipped with a Visual Studio 2015 solution containing three
 - **Database** — SSDT project to create the database for SQL Server (used as test data)
 - **Tests** — test project with examples of the code in use
 
-The source has moved on through several major versions. The 4.1.0 preparation tree targets `netstandard2.1`, `net8.0` and `net10.0`, and includes the analyzer and analyzer-test projects in addition to the original three. See [What's New in v4](https://github.com/lobodava/artisan-orm/wiki/Whats-New-in-v4) and [CHANGELOG](../CHANGELOG.md).
+The 4.1.0 solution also includes the Roslyn analyzer and its test project. See [What's New in 4.1.0](https://github.com/lobodava/artisan-orm/wiki/Whats-New-in-v4.1) and the [changelog](../CHANGELOG.md).
 
 ## Multiple Exception Output
 
@@ -466,18 +466,19 @@ It is quite a different challenge when it is required to collect several issues 
 
 ## What Has Happened Since
 
-The 4.1.0 preparation tree targets `netstandard2.1`, `net8.0` and `net10.0`. Highlights since this article was first published:
+[Artisan.ORM 4.1.0](https://www.nuget.org/packages/Artisan.ORM/4.1.0) targets `netstandard2.1`, `net8.0` and `net10.0`. The following features have been added since the original article.
 
-- Async read/write variants and `IAsyncEnumerable<T>` streaming were added. Some materializing helpers still perform synchronous row reads, connection opening in read helpers does not forward cancellation, and `GetByReaderAsync` accepts a synchronous projection. Use explicit async reader traversal when those boundaries must be asynchronous and cancellable.
+- Async command reads pass the cancellation token through connection opening, execution and row reads. Multi-result helpers also pass it to `NextResultAsync`. The callback passed to `GetByReaderAsync` is synchronous and must check for cancellation itself.
 - A `BulkCopy<T>` / `BulkCopyAs<T>` family was added on top of `SqlBulkCopy`.
 - Multi-result-set reads via tuple-returning `ReadToLists<T1, T2[, T3[, T4]]>` paired with `MergeJoin` for one-pass parent-child graph assembly.
 - Streaming via `ReadToAsyncEnumerable<T>` for queries that don't fit in memory.
-- JSON parameters for `OPENJSON`-based round-trips, plus `DateOnly` / `TimeOnly` (NET6+).
+- The `net8.0` and `net10.0` targets include JSON parameters for `OPENJSON` and helpers for `DateOnly` and `TimeOnly`.
 - Output-parameter helpers for the nine common SQL types.
+- [`SqlParam` factories](https://github.com/lobodava/artisan-orm/wiki/SqlParam) create typed parameters for repository calls, including output, return and table-valued parameters.
 - `IAsyncDisposable` support and proper async transactions (`RunInTransactionAsync`).
 - Roslyn mapper validation checks the declared `RequiredMethod` contract and mapper-dependent operations during a normal build. Runtime checks remain as a second line of validation.
 
-The full picture lives in [What's New in v4](https://github.com/lobodava/artisan-orm/wiki/Whats-New-in-v4) on the wiki.
+The wiki covers the [4.0 API additions](https://github.com/lobodava/artisan-orm/wiki/Whats-New-in-v4) and [4.1.0 migration details](https://github.com/lobodava/artisan-orm/wiki/Whats-New-in-v4.1).
 
 ---
 

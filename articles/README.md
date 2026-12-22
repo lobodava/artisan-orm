@@ -4,7 +4,7 @@ This folder contains a series of articles about the design patterns behind Artis
 
 The articles are licensed under **[CC-BY-SA-4.0](LICENSE)** — share, remix, and build upon them with attribution. The Artisan.Orm source code in the rest of the repository remains under the [MIT License](../Artisan.Orm/LICENSE.txt).
 
-The original publication dates and design narrative are preserved. Compatibility notes and clearly identified current examples describe the source being prepared for **4.1.0**; this does not mean that release has already been published. Historical class declarations, SQL fragments, and web-framework examples are not standalone copies of the current implementation. For installation and current APIs, start with the [project README](../README.md), [Getting Started](https://github.com/lobodava/artisan-orm/wiki/Getting-Started), and [4.1.0 changes](../CHANGELOG.md).
+The articles preserve their original publication dates and design discussions. Compatibility notes and updated examples cover [Artisan.ORM 4.1.0](https://github.com/lobodava/artisan-orm/releases/tag/v4.1.0). Historical class declarations, SQL fragments and web examples use earlier versions. For installation and current APIs, see the [project README](../README.md), [Getting Started](https://github.com/lobodava/artisan-orm/wiki/Getting-Started) and [changelog](../CHANGELOG.md).
 
 ## The series
 

@@ -10,7 +10,7 @@
 >
 > — *Vadim Loboda, originally Nov 2016, revised May 2023*
 
-> **4.1.0 preparation update.** The original narrative and reduced three-table schema remain useful as a standalone example. The current sample has additional columns and returns the saved graph; use its matching SQL types and mappers together. This edition corrects the negative-ID walkthrough, adds transaction ownership to the SQL example, and preserves the original clustered-index claim alongside a detailed correction below. Version 4.1.0 is being prepared; this note does not announce a published package.
+> **Compatibility with 4.1.0.** The original three-table schema works as a standalone example. The 4.1.0 sample has additional columns and returns the saved graph. Use its matching SQL types and mappers together. This edition corrects the negative-ID walkthrough, explains transaction ownership in the SQL example and preserves the original clustered-index claim alongside a detailed correction below.
 
 A way to persist a C# object graph to the database with a single procedure using ADO.NET and table-valued parameters.
 
